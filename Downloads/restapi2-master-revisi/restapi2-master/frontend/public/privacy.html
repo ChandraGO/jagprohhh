@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <script src="/config.js"></script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jagoan Project - Rest Api</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/style.css">
+  
+<style>
+  .legal-wrap{max-width:980px;margin:0 auto;padding:18px 20px 80px}
+  .legal-hero{margin-top:18px;padding:18px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,var(--bg3),var(--bg2));}
+  .legal-hero h1{margin:0 0 6px;font-size:22px;letter-spacing:.2px}
+  .legal-hero p{margin:0;color:var(--text2);font-size:13px}
+  .legal-meta{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;border:1px solid var(--border);background:var(--accentbg);color:var(--text2);font-size:12px}
+  .legal-card{margin-top:14px;padding:18px;border:1px solid var(--border);border-radius:18px;background:var(--bg2);}
+  .legal-card h2{margin:18px 0 8px;font-size:16px}
+  .legal-card p{margin:0 0 10px;color:var(--text2);font-size:13px}
+  .legal-card ul{margin:8px 0 0;padding-left:18px;color:var(--text2);font-size:13px}
+  .legal-card li{margin:6px 0}
+  .legal-card code{font-family:"Fira Code",monospace;font-size:12px;background:var(--bg3);border:1px solid var(--border);padding:2px 6px;border-radius:8px;color:var(--text)}
+  .legal-note{margin-top:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--border);background:rgba(168,185,119,.12);color:var(--text2);font-size:13px}
+  .legal-footer{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--text3);font-size:12px}
+  .legal-links a{color:var(--text2);text-decoration:none}
+  .legal-links a:hover{text-decoration:underline}
+</style>
+
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <img class="pp" id="pp" src="/jagoanproject.jpg" alt="pp" fetchpriority="high">
+      <span class="brand" id="api-name">Jagoan Project</span>
+    </div>
+    <div class="header-right">
+      <button class="theme-btn" id="themeBtn" title="Toggle Theme">
+        <i class="fa fa-moon" id="themeIcon"></i>
+      </button>
+      <button class="hamburger" id="hamburgerBtn" title="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <div class="menu-modal" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="menu-head">
+      <div class="menu-title">Menu</div>
+      <button class="btn icon" id="menuCloseBtn" title="Close"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="menu-body">
+      <a class="menu-item" href="/"><i class="fa fa-house"></i><span>Home</span></a>
+      <a class="menu-item" href="/docs"><i class="fa fa-book"></i><span>Docs</span></a>
+      <a class="menu-item" href="/pricelist"><i class="fa fa-tags"></i><span>Price List</span></a>
+      <a class="menu-item" href="/monitor"><i class="fa fa-chart-line"></i><span>Monitor</span></a>
+      <a class="menu-item" href="/owner"><i class="fa fa-user"></i><span>Owner</span></a>
+      <div style="height:10px"></div>
+      <a class="menu-item" href="/terms"><i class="fa fa-file-contract"></i><span>Terms</span></a>
+      <a class="menu-item" href="/privacy"><i class="fa fa-user-shield"></i><span>Privacy</span></a>
+      <a class="menu-item" href="/contact"><i class="fa fa-envelope"></i><span>Contact</span></a>
+      <div style="height:10px"></div>
+    </div>
+  </div>
+</div>
+
+
+<main class="legal-wrap">
+  <section class="legal-hero">
+    <h1>Privacy Policy</h1>
+    <p>Kebijakan privasi yang menjelaskan data apa yang kami kumpulkan dan bagaimana penggunaannya.</p>
+    <div class="legal-meta">
+      <div class="chip"><i class="fa fa-clock"></i> Last Updated: 2026</div>
+      <div class="chip"><i class="fa fa-globe"></i> api.jagoanproject.web.id</div>
+      <div class="chip"><i class="fa fa-envelope"></i> jagoanproject.trk@gmail.com</div>
+    </div>
+    <div class="legal-note">
+      Kami hanya menggunakan data Google untuk autentikasi (login). Kami tidak meminta password Google dan tidak mengakses email/Drive/kontak kamu.
+    </div>
+  </section>
+
+  <section class="legal-card">
+    <h2>1. Informasi yang Kami Kumpulkan</h2>
+    <p>Saat kamu login menggunakan Google, kami dapat menyimpan:</p>
+    <ul>
+      <li>Nama (jika tersedia)</li>
+      <li>Email</li>
+      <li>Google account ID (<code>sub</code>)</li>
+      <li>Waktu login terakhir</li>
+    </ul>
+
+    <h2>2. Data Teknis & Log</h2>
+    <p>Untuk keamanan dan performa layanan, kami juga dapat mengumpulkan:</p>
+    <ul>
+      <li>Log penggunaan API (endpoint, waktu request, status response)</li>
+      <li>Alamat IP (untuk keamanan/anti abuse)</li>
+      <li>Statistik kuota (quota used / quota limit)</li>
+    </ul>
+
+    <h2>3. Cara Kami Menggunakan Data</h2>
+    <p>Data digunakan untuk:</p>
+    <ul>
+      <li>Membuat dan mengelola akun pengguna</li>
+      <li>Menyediakan akses API dan menerapkan kuota/rate limit</li>
+      <li>Mencegah penyalahgunaan (fraud/spam/abuse)</li>
+      <li>Meningkatkan kualitas dan stabilitas layanan</li>
+    </ul>
+
+    <h2>4. Autentikasi Google</h2>
+    <p>Login dilakukan melalui Google Identity Services. Kami hanya meminta scope dasar seperti <code>openid</code>, <code>email</code>, dan <code>profile</code>.</p>
+    <ul>
+      <li>Kami tidak mengakses email, kontak, Drive, atau data pribadi lain di akun Google kamu.</li>
+      <li>Kami hanya memverifikasi token login dari Google untuk autentikasi.</li>
+    </ul>
+
+    <h2>5. Berbagi Data</h2>
+    <p>Kami tidak menjual/menyewakan data pribadimu. Data hanya dapat dibagikan jika diperlukan oleh hukum, untuk mencegah penipuan/abuse, atau untuk melindungi keamanan layanan.</p>
+
+    <h2>6. Retensi & Penghapusan</h2>
+    <p>Kami menyimpan data selama akun aktif atau selama diperlukan untuk operasional layanan. Kamu bisa meminta penghapusan akun melalui email support.</p>
+
+    <h2>7. Keamanan</h2>
+    <p>Kami menerapkan HTTPS, token autentikasi, dan kontrol akses. Namun tidak ada sistem yang 100% aman.</p>
+
+    <h2>8. Perubahan Kebijakan</h2>
+    <p>Kami dapat memperbarui kebijakan ini dari waktu ke waktu. Tanggal pembaruan akan ditampilkan pada bagian <i>Last Updated</i>.</p>
+
+    <h2>9. Kontak</h2>
+    <ul>
+      <li>Email: <a href="mailto:jagoanproject.trk@gmail.com">jagoanproject.trk@gmail.com</a></li>
+      <li>saluran: <a href="https://whatsapp.com/channel/0029VanhMDo42DcjiRGJOc2m" target="_blank" rel="noreferrer">Jagoan Project</a></li>
+    </ul>
+
+    <div class="legal-footer">
+      <div>© <span id="y"></span> Jagoan Project</div>
+      <div class="legal-links">
+        <a href="/privacy">Privacy</a> ·
+        <a href="/terms">Terms</a> ·
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/common.js"></script>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

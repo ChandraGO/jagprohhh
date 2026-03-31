@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <script src="/config.js"></script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jagoan Project - Rest Api</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .contact-wrap{max-width:980px;margin:0 auto;padding:18px 20px 80px}
+    .contact-card{margin-top:18px;padding:18px;border:1px solid var(--border);border-radius:18px;background:var(--bg2)}
+    .contact-card h1{margin:0 0 8px;font-size:20px}
+    .contact-card p{margin:0 0 10px;color:var(--text2);font-size:13px}
+    .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+    @media(max-width:720px){.contact-grid{grid-template-columns:1fr}}
+    .box{padding:14px;border:1px solid var(--border);border-radius:16px;background:var(--bg3)}
+    .box b{display:block;margin-bottom:6px}
+    .box a{color:var(--text)}
+    .muted{color:var(--text2)}
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <img class="pp" id="pp" src="/KazzTzy.jpg" alt="pp" fetchpriority="high">
+      <span class="brand" id="api-name">Jagoan Project</span>
+    </div>
+    <div class="header-right">
+      <button class="theme-btn" id="themeBtn" title="Toggle Theme">
+        <i class="fa fa-moon" id="themeIcon"></i>
+      </button>
+      <button class="hamburger" id="hamburgerBtn" title="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <div class="menu-modal" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="menu-head">
+      <div class="menu-title">Menu</div>
+      <button class="btn icon" id="menuCloseBtn" title="Close"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="menu-body">
+      <a class="menu-item" href="/"><i class="fa fa-house"></i><span>Home</span></a>
+      <a class="menu-item" href="/docs"><i class="fa fa-book"></i><span>Docs</span></a>
+      <a class="menu-item" href="/pricelist"><i class="fa fa-tags"></i><span>Price List</span></a>
+      <a class="menu-item" href="/monitor"><i class="fa fa-chart-line"></i><span>Monitor</span></a>
+      <a class="menu-item" href="/owner"><i class="fa fa-user"></i><span>Owner</span></a>
+      <div style="height:10px"></div>
+      <a class="menu-item" href="/terms"><i class="fa fa-file-contract"></i><span>Terms</span></a>
+      <a class="menu-item" href="/privacy"><i class="fa fa-user-shield"></i><span>Privacy</span></a>
+      <a class="menu-item" href="/contact"><i class="fa fa-envelope"></i><span>Contact</span></a>
+      <div style="height:10px"></div>
+    </div>
+  </div>
+</div>
+
+
+<main class="contact-wrap">
+  <div class="contact-card">
+    <h1>Contact</h1>
+    <p>Butuh bantuan terkait login Google, akses API, atau upgrade plan? Hubungi kami lewat kontak berikut.</p>
+
+    <div class="contact-grid">
+      <div class="box">
+        <b><i class="fa fa-envelope"></i> Email Support</b>
+        <div class="muted"><a href="mailto:support@jagoanproject.web.id">support@jagoanproject.web.id</a></div>
+      </div>
+      <div class="box">
+        <b><i class="fa fa-globe"></i> Website</b>
+        <div class="muted"><a href="https://api.jagoanproject.web.id" target="_blank" rel="noreferrer">https://api.jagoanproject.web.id</a></div>
+      </div>
+      <div class="box">
+        <b><i class="fa fa-file-contract"></i> Legal</b>
+        <div class="muted"><a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a></div>
+      </div>
+      <div class="box">
+        <b><i class="fa fa-circle-info"></i> Catatan</b>
+        <div class="muted">Kami hanya menggunakan Google untuk autentikasi (login) dan manajemen kuota pengguna.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/common.js"></script>
+</body>
+</html>

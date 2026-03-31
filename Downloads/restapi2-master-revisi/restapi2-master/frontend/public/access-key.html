@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Access Key</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="/config.js"></script>
+  <script src="/common.js"></script>
+  <style>
+    .ak-shell{max-width:1120px;margin:0 auto;padding:28px 18px 70px}
+    .ak-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+    .ak-back{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+    .ak-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:18px}
+    .ak-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+    .ak-kicker{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(165,200,158,.12);border:1px solid var(--border2);font-size:12px;font-weight:800;color:var(--text)}
+    .ak-title{font-size:clamp(28px,3vw,38px);font-weight:900;margin:14px 0 8px;color:var(--text);letter-spacing:-.03em}
+    .ak-sub{color:var(--text2);line-height:1.7;max-width:70ch}
+    .ak-list{display:grid;gap:12px;margin-top:18px}
+    .ak-list .item{padding:14px 16px;border-radius:18px;background:linear-gradient(180deg, rgba(165,200,158,.10), rgba(255,255,255,.02));border:1px solid var(--border);display:flex;gap:12px;align-items:flex-start;color:var(--text)}
+    .ak-list .item i{margin-top:2px;color:var(--accent)}
+    .ak-form-grid{display:grid;gap:14px;margin-top:18px}
+    .field{display:grid;gap:8px}.field label{font-weight:700;color:var(--text)}
+    .field input,.field textarea,.field select{width:100%;border-radius:16px;border:1px solid var(--border);background:var(--card2);color:var(--text);padding:13px 14px}
+    .helper{color:var(--text2);font-size:13px;line-height:1.65}
+    .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .btnx{border:none;border-radius:16px;padding:13px 16px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    .btnx.primary{background:linear-gradient(135deg,#a5c89e,#6f9474);color:#0b0f0c}
+    .btnx.ghost{background:transparent;border:1px solid var(--border2);color:var(--text);text-decoration:none}
+    .status{display:none;margin-top:16px;padding:14px;border:1px solid var(--border2);border-radius:16px;background:rgba(165,200,158,.08);color:var(--text);line-height:1.7}.status.show{display:block}
+    .ak-summary-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+    .ak-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+    .ak-stat{padding:14px;border-radius:18px;border:1px solid var(--border);background:rgba(255,255,255,.03)}
+    .ak-stat-label{font-size:12px;color:var(--text2)}
+    .ak-stat-value{margin-top:6px;font-size:22px;font-weight:900;color:var(--text)}
+    .sum{display:grid;grid-template-columns:180px 1fr;gap:10px 14px;margin-top:18px}
+    .sum div:nth-child(odd){color:var(--text2)}
+    .redeem-box{margin-top:20px;border:1px solid var(--border);border-radius:22px;background:linear-gradient(180deg, rgba(165,200,158,.10), rgba(255,255,255,.02));padding:18px;display:grid;gap:14px}
+    .redeem-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+    .redeem-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:999px;background:rgba(165,200,158,.12);border:1px solid var(--border2);font-size:12px;font-weight:800;color:var(--text)}
+    .redeem-title{margin:0;color:var(--text);font-size:18px;font-weight:800}
+    .redeem-sub{margin:6px 0 0;color:var(--text2);font-size:13px;line-height:1.6}
+    .redeem-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px}
+    .redeem-btn{border:none;border-radius:14px;padding:12px 15px;font-weight:800;cursor:pointer}
+    .redeem-btn.primary{background:linear-gradient(135deg,#a5c89e,#6f9474);color:#0b0f0c}
+    .redeem-btn.ghost{background:transparent;border:1px solid var(--border2);color:var(--text)}
+    .redeem-summary{display:grid;gap:10px;padding:14px;border-radius:18px;background:var(--card2);border:1px solid var(--border)}
+    .redeem-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .redeem-stat{border:1px solid var(--border);border-radius:16px;padding:12px;background:rgba(255,255,255,.03)}
+    .redeem-stat-label{font-size:12px;color:var(--text2)}
+    .redeem-stat-value{margin-top:6px;font-size:18px;font-weight:800;color:var(--text)}
+    .redeem-pills{display:flex;gap:10px;flex-wrap:wrap}
+    .redeem-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.04);font-size:12px;font-weight:800;color:var(--text)}
+    .redeem-msg{display:none;padding:12px 14px;border-radius:16px;font-size:13px;line-height:1.6}
+    .redeem-msg.show{display:block}
+    .redeem-msg.ok{background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.22);color:var(--text)}
+    .redeem-msg.err{background:rgba(239,68,68,.10);border:1px solid rgba(239,68,68,.22);color:var(--text)}
+    .redeem-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.66);z-index:90}
+    .redeem-modal.show{display:flex}
+    .redeem-modal-card{width:min(420px,100%);background:var(--card);border:1px solid var(--border);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+    .redeem-modal-icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:24px;margin-bottom:14px;background:rgba(165,200,158,.12);border:1px solid var(--border2);color:var(--text)}
+    .redeem-modal-card h3{margin:0 0 8px;color:var(--text);font-size:24px}
+    .redeem-modal-card p{margin:0;color:var(--text2);line-height:1.7}
+    .redeem-modal-card .meta{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--card2);border:1px solid var(--border);color:var(--text);font-size:13px;line-height:1.7}
+    .redeem-modal-actions{display:flex;justify-content:flex-end;margin-top:18px}
+    @media (max-width:980px){.ak-grid{grid-template-columns:1fr}.sum{grid-template-columns:1fr}.ak-summary-grid,.redeem-summary-grid{grid-template-columns:1fr}}
+    @media (max-width:640px){.redeem-row{grid-template-columns:1fr}.btn-row .btnx,.btn-row a.btnx{width:100%}.ak-topbar{align-items:stretch}}
+  </style>
+</head>
+<body>
+  <main class="ak-shell">
+    <div class="ak-topbar">
+      <a class="btnx ghost ak-back" href="/docs#profile"><i class="fa-solid fa-arrow-left"></i> Kembali ke Profile</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle theme"><i id="themeIcon" class="fa fa-moon"></i></button>
+    </div>
+
+    <div class="ak-grid">
+      <section class="ak-card">
+        <div class="ak-kicker"><i class="fa-solid fa-ticket"></i> Lifetime Access</div>
+        <div class="ak-title">Beli Access Key</div>
+        <div class="ak-sub">Access key dipakai untuk fitur eksklusif yang tidak mengambil limit biasa, contohnya <b>react channel</b>. Saldo bersifat <b>lifetime</b> dan hanya berkurang saat dipakai.</div>
+
+        <div class="ak-list" id="akDescriptionList">
+          <div class="item"><i class="fa-solid fa-check"></i><div>Bisa beli sesuai jumlah yang dibutuhkan.</div></div>
+          <div class="item"><i class="fa-solid fa-check"></i><div>Setelah order disetujui, user otomatis mendapat random access key unik.</div></div>
+          <div class="item"><i class="fa-solid fa-check"></i><div>Segera transfer dan konfirmasi maksimal <b>10 menit</b> setelah request dibuat.</div></div>
+          <div class="item"><i class="fa-solid fa-check"></i><div>Jika tidak ada konfirmasi dalam 10 menit, request akan <b>auto ditolak</b> dan wajib request ulang.</div></div>
+          <div class="item"><i class="fa-solid fa-check"></i><div>Maksimal <b>3 request dalam 6 jam</b> per user, dengan jeda <b>20 menit</b> antar request.</div></div>
+        </div>
+
+        <div class="ak-form-grid">
+          <div class="field">
+            <label for="qty">Jumlah access key</label>
+            <input id="qty" type="number" min="1" value="1" />
+            <div class="helper">Atur jumlah sesuai kebutuhan. Promo redeem di bawah sifatnya opsional.</div>
+          </div>
+        </div>
+
+        <section class="redeem-box" aria-label="Kode redeem access key">
+          <div class="redeem-head">
+            <div>
+              <div class="redeem-kicker"><i class="fa-solid fa-ticket-percent"></i> Redeem Professional</div>
+              <h2 class="redeem-title">Punya kode promo?</h2>
+              <p class="redeem-sub">Masukkan kode redeem untuk potongan harga pembelian access key. Bagian ini opsional.</p>
+            </div>
+          </div>
+          <div class="redeem-row">
+            <input id="redeemCodeInput" type="text" placeholder="Contoh: HEMAT25" autocomplete="off" />
+            <button class="redeem-btn primary" id="applyRedeemBtn" type="button"><i class="fa-solid fa-check"></i> Terapkan</button>
+            <button class="redeem-btn ghost" id="clearRedeemBtn" type="button"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+          </div>
+          <div class="redeem-msg" id="redeemInlineMsg"></div>
+          <div class="redeem-summary" id="redeemSummary">
+            <div class="redeem-pills">
+              <span class="redeem-pill"><i class="fa-solid fa-badge-check"></i> Optional</span>
+              <span class="redeem-pill"><i class="fa-regular fa-clock"></i> Promo sesuai masa aktif kode</span>
+            </div>
+            <div class="redeem-summary-grid">
+              <div class="redeem-stat"><div class="redeem-stat-label">Harga normal</div><div class="redeem-stat-value" id="redeemOriginalAmount">Rp 0</div></div>
+              <div class="redeem-stat"><div class="redeem-stat-label">Potongan</div><div class="redeem-stat-value" id="redeemDiscountAmount">Rp 0</div></div>
+              <div class="redeem-stat"><div class="redeem-stat-label">Total bayar</div><div class="redeem-stat-value" id="redeemFinalAmount">Rp 0</div></div>
+            </div>
+            <div class="helper" id="redeemMetaText">Belum ada kode redeem yang dipakai.</div>
+          </div>
+        </section>
+
+        <div class="btn-row">
+          <button class="btnx primary" id="btnCreate"><i class="fa-solid fa-cart-shopping"></i> Buat Order</button>
+          <a class="btnx ghost" href="/docs#profile"><i class="fa-solid fa-arrow-left"></i> Kembali ke Profile</a>
+        </div>
+        <div class="status" id="statusBox"></div>
+      </section>
+
+      <aside class="ak-card">
+        <div class="ak-summary-top">
+          <div>
+            <div class="ak-kicker"><i class="fa-solid fa-wallet"></i> Ringkasan</div>
+            <div class="ak-title" style="font-size:24px;margin-top:12px">Total pembelian</div>
+          </div>
+        </div>
+        <div class="ak-summary-grid">
+          <div class="ak-stat"><div class="ak-stat-label">Harga / akses</div><div class="ak-stat-value" id="unitPrice">Rp 0</div></div>
+          <div class="ak-stat"><div class="ak-stat-label">Total akses</div><div class="ak-stat-value" id="sumQty">1</div></div>
+        </div>
+        <div class="sum" id="summaryBox">
+          <div>Total bayar</div><div><b id="sumAmount">Rp 0</b></div>
+          <div>Metode</div><div><b>Manual approval admin</b></div>
+          <div>Batas konfirmasi</div><div><b>10 menit setelah request</b></div>
+          <div>Key awal</div><div><b>Random unik setelah approve</b></div>
+        </div>
+        <div style="margin-top:18px;color:var(--text2);line-height:1.7" id="settingsDesc">Memuat keterangan...</div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="redeem-modal" id="redeemFeedbackModal" aria-hidden="true">
+    <div class="redeem-modal-card">
+      <div class="redeem-modal-icon" id="redeemFeedbackIcon"><i class="fa-solid fa-circle-check"></i></div>
+      <h3 id="redeemFeedbackTitle">Kode redeem berhasil</h3>
+      <p id="redeemFeedbackBody">Potongan harga berhasil diterapkan.</p>
+      <div class="meta" id="redeemFeedbackMeta" style="display:none"></div>
+      <div class="redeem-modal-actions">
+        <button class="btnx primary" id="redeemFeedbackClose" type="button">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/access-key.js"></script>
+</body>
+</html>

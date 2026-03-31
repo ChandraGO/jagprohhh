@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout REST API</title>
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    .topnav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;background:var(--bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .topnav .brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-size:16px;font-weight:800}
+    .topnav .menu{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .topnav .menu-item{background:transparent;border:1px solid transparent;padding:10px 14px;border-radius:12px;color:var(--text);text-decoration:none}
+    .topnav .menu-item.active{background:rgba(165,200,158,.12);border-color:var(--border2)}
+    .billing-shell{max-width:1040px;margin:48px auto 60px;padding:0 18px}
+    .billing-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}
+    .bill-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+    .bill-title{font-size:28px;font-weight:800;margin:0 0 8px;color:var(--text)}
+    .bill-sub{color:var(--text2);margin:0 0 18px}
+    .plan-badge{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(165,200,158,.12);border:1px solid var(--border2);font-size:13px;font-weight:700;color:var(--text)}
+    .kv{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;margin-top:18px}
+    .kv div:nth-child(odd){color:var(--text2)}
+    .choice{display:grid;gap:12px;margin-top:16px}
+    .choice-item{display:block;border:1px solid var(--border);border-radius:18px;padding:16px;cursor:pointer;background:var(--card2);color:var(--text)}
+    .choice-item input{margin-right:10px}
+    .choice-item.active{border-color:var(--accent2);box-shadow:0 0 0 1px rgba(165,200,158,.22) inset;background:rgba(165,200,158,.10)}
+    .choice-title{font-weight:800;color:var(--text)}
+    .choice-desc{font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6}
+    .helper{font-size:13px;color:var(--text2);margin-top:12px;line-height:1.55}
+    .bill-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .btn-bill{border:none;border-radius:14px;padding:12px 16px;font-weight:800;cursor:pointer}
+    .btn-bill.primary{background:linear-gradient(135deg,#a5c89e,#6f9474);color:#0b0f0c}
+    .btn-bill.ghost{background:transparent;border:1px solid var(--border2);color:var(--text)}
+    .status-box{margin-top:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--border2);background:rgba(165,200,158,.08);display:none;color:var(--text)}
+    .status-box.show{display:block}
+    select,input{width:100%;border-radius:14px;border:1px solid var(--border);background:var(--card2);color:var(--text);padding:12px 14px}
+    [data-theme="dark"] select,[data-theme="dark"] input{background:#000;color:#fff;border-color:rgba(255,255,255,.18)}
+    [data-theme="dark"] select option{background:#000;color:#fff}
+    [data-theme="dark"] select:focus,[data-theme="dark"] input:focus{outline:none;box-shadow:0 0 0 2px rgba(165,200,158,.16);border-color:rgba(165,200,158,.42)}
+    .field{display:grid;gap:8px;margin-top:16px;color:var(--text)}
+    .login-box{padding:14px 16px;border-radius:16px;background:rgba(255,193,7,.08);border:1px solid rgba(255,193,7,.26);font-size:14px;line-height:1.6;color:var(--text)}
+    .login-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .checkout-flow[hidden]{display:none !important}
+    .checkout-flow{display:grid;gap:0}
+    .theme-btn{width:40px;height:40px}
+
+    .redeem-box{margin-top:18px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(180deg, rgba(165,200,158,.10), rgba(255,255,255,.02));padding:18px;display:grid;gap:14px}
+    .redeem-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+    .redeem-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:999px;background:rgba(165,200,158,.12);border:1px solid var(--border2);font-size:12px;font-weight:800;color:var(--text)}
+    .redeem-title{margin:0;color:var(--text);font-size:18px;font-weight:800}
+    .redeem-sub{margin:6px 0 0;color:var(--text2);font-size:13px;line-height:1.6}
+    .redeem-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px}
+    .redeem-btn{border:none;border-radius:14px;padding:12px 15px;font-weight:800;cursor:pointer}
+    .redeem-btn.primary{background:linear-gradient(135deg,#a5c89e,#6f9474);color:#0b0f0c}
+    .redeem-btn.ghost{background:transparent;border:1px solid var(--border2);color:var(--text)}
+    .redeem-summary{display:grid;gap:10px;padding:14px;border-radius:18px;background:var(--card2);border:1px solid var(--border)}
+    .redeem-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .redeem-stat{border:1px solid var(--border);border-radius:16px;padding:12px;background:rgba(255,255,255,.03)}
+    .redeem-stat-label{font-size:12px;color:var(--text2)}
+    .redeem-stat-value{margin-top:6px;font-size:18px;font-weight:800;color:var(--text)}
+    .redeem-pills{display:flex;gap:10px;flex-wrap:wrap}
+    .redeem-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.04);font-size:12px;font-weight:800;color:var(--text)}
+    .redeem-msg{display:none;padding:12px 14px;border-radius:16px;font-size:13px;line-height:1.6}
+    .redeem-msg.show{display:block}
+    .redeem-msg.ok{background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.22);color:var(--text)}
+    .redeem-msg.err{background:rgba(239,68,68,.10);border:1px solid rgba(239,68,68,.22);color:var(--text)}
+    .price-strike{font-size:13px;color:var(--text2);text-decoration:line-through}
+    .price-final{margin-top:4px;font-size:32px;font-weight:900;color:var(--text)}
+    .price-discount{margin-top:8px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.2);font-size:12px;font-weight:800;color:var(--text)}
+
+    .redeem-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.66);z-index:90}
+    .redeem-modal.show{display:flex}
+    .redeem-modal-card{width:min(420px,100%);background:var(--card);border:1px solid var(--border);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+    .redeem-modal-icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:24px;margin-bottom:14px;background:rgba(165,200,158,.12);border:1px solid var(--border2);color:var(--text)}
+    .redeem-modal-card h3{margin:0 0 8px;color:var(--text);font-size:24px}
+    .redeem-modal-card p{margin:0;color:var(--text2);line-height:1.7}
+    .redeem-modal-card .meta{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--card2);border:1px solid var(--border);color:var(--text);font-size:13px;line-height:1.7}
+    .redeem-modal-actions{display:flex;justify-content:flex-end;margin-top:18px}
+
+    @media (max-width:860px){
+      .topnav{align-items:flex-start;flex-direction:column}
+      .topnav .menu{width:100%}
+      .topnav .menu-item{flex:1 1 100%}
+      .billing-grid{grid-template-columns:1fr}
+      .billing-shell{margin-top:28px}
+      .kv{grid-template-columns:1fr}
+      .redeem-row{grid-template-columns:1fr}
+      .redeem-summary-grid{grid-template-columns:1fr}
+    }
+  </style>
+  <script src="/config.js"></script>
+  <script src="/common.js"></script>
+  <script src="/checkout.js" defer></script>
+</head>
+<body>
+  <header class="topnav glass">
+    <a href="/home" class="brand"><i class="fa fa-code"></i><span>Jagoan Project</span></a>
+    <nav class="menu">
+      <a class="menu-item" href="/home"><i class="fa fa-house"></i><span> Home</span></a>
+      <a class="menu-item active" href="/pricelist"><i class="fa fa-tags"></i><span> Price List</span></a>
+      <a class="menu-item" href="/docs"><i class="fa fa-book"></i><span> Docs</span></a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle theme"><i id="themeIcon" class="fa fa-moon"></i></button>
+    </nav>
+  </header>
+
+  <main class="billing-shell">
+    <div class="billing-grid">
+      <section class="bill-card">
+        <p class="plan-badge"><i class="fa fa-credit-card"></i> Checkout REST API</p>
+        <h1 class="bill-title">Pilih metode pembayaran</h1>
+        <p class="bill-sub">Semua pembelian plan ada di satu tempat. Kamu bisa pilih pembayaran manual atau auto order, plus opsional pakai kode redeem untuk potongan harga.</p>
+
+        <div id="loginNotice" class="login-box" style="display:none"></div>
+        <div id="checkoutStatus" class="status-box"></div>
+
+        <div id="checkoutFlow" class="checkout-flow" hidden>
+          <div class="field">
+            <label for="purchaseMode">Mode apply plan</label>
+            <select id="purchaseMode">
+              <option value="">Smart (free ke paid = replace, paid ke paid = upgrade/top up)</option>
+              <option value="replace">Replace plan</option>
+              <option value="upgrade">Upgrade / tambah kuota & masa aktif</option>
+            </select>
+          </div>
+
+          <div class="choice" id="paymentChoices">
+            <label class="choice-item active">
+              <input type="radio" name="orderMode" value="manual" checked />
+              <span class="choice-title">Manual · Chat owner</span>
+              <div class="choice-desc">Cocok jika Anda ingin transfer manual lalu owner mengonfirmasi pembayaran dari dashboard.</div>
+            </label>
+            <label class="choice-item">
+              <input type="radio" name="orderMode" value="auto" />
+              <span class="choice-title">Auto Order · Pakasir QRIS</span>
+              <div class="choice-desc">Cocok jika ingin serba otomatis. Setelah status Pakasir sukses, plan langsung diterapkan ke akun Anda.</div>
+            </label>
+          </div>
+
+          <div class="field" id="autoMethodWrap" style="display:none">
+            <label for="paymentMethod">Metode pembayaran auto</label>
+            <select id="paymentMethod">
+              <option value="qris">QRIS Pakasir</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="orderNote">Catatan tambahan (opsional)</label>
+            <input id="orderNote" type="text" placeholder="Misalnya: saya mau diproses hari ini" />
+          </div>
+
+          <section class="redeem-box" aria-label="Kode redeem checkout">
+            <div class="redeem-head">
+              <div>
+                <div class="redeem-kicker"><i class="fa-solid fa-ticket-percent"></i> Redeem Professional</div>
+                <h2 class="redeem-title">Punya kode promo?</h2>
+                <p class="redeem-sub">Masukkan kode redeem untuk potongan harga pembelian limit / plan. Bagian ini opsional.</p>
+              </div>
+            </div>
+            <div class="redeem-row">
+              <input id="redeemCodeInput" type="text" placeholder="Contoh: HEMAT25" autocomplete="off" />
+              <button class="redeem-btn primary" id="applyRedeemBtn" type="button"><i class="fa-solid fa-check"></i> Terapkan</button>
+              <button class="redeem-btn ghost" id="clearRedeemBtn" type="button"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            </div>
+            <div class="redeem-msg" id="redeemInlineMsg"></div>
+            <div class="redeem-summary" id="redeemSummary">
+              <div class="redeem-pills">
+                <span class="redeem-pill"><i class="fa-solid fa-badge-check"></i> Optional</span>
+                <span class="redeem-pill"><i class="fa-regular fa-clock"></i> Promo sesuai masa aktif kode</span>
+              </div>
+              <div class="redeem-summary-grid">
+                <div class="redeem-stat"><div class="redeem-stat-label">Harga normal</div><div class="redeem-stat-value" id="redeemOriginalAmount">Rp 0</div></div>
+                <div class="redeem-stat"><div class="redeem-stat-label">Potongan</div><div class="redeem-stat-value" id="redeemDiscountAmount">Rp 0</div></div>
+                <div class="redeem-stat"><div class="redeem-stat-label">Total bayar</div><div class="redeem-stat-value" id="redeemFinalAmount">Rp 0</div></div>
+              </div>
+              <div class="helper" id="redeemMetaText">Belum ada kode redeem yang dipakai.</div>
+            </div>
+          </section>
+
+          <div class="bill-actions">
+            <button class="btn-bill primary" id="createOrderBtn">Buat Order</button>
+            <a class="btn-bill ghost" href="/pricelist" style="text-decoration:none;display:inline-flex;align-items:center">Kembali ke price list</a>
+          </div>
+
+          <p class="helper">Checkout ini memakai akun yang sedang login, jadi plan akan diterapkan ke user yang sama dan bukan ke email lain.</p>
+        </div>
+      </section>
+
+      <aside class="bill-card">
+        <p class="plan-badge"><i class="fa fa-box"></i> Ringkasan paket</p>
+        <div id="planSummary">Memuat paket...</div>
+        <div class="kv" id="userSummary" style="margin-top:24px"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="redeem-modal" id="redeemFeedbackModal" aria-hidden="true">
+    <div class="redeem-modal-card">
+      <div class="redeem-modal-icon" id="redeemFeedbackIcon"><i class="fa-solid fa-circle-check"></i></div>
+      <h3 id="redeemFeedbackTitle">Kode redeem berhasil</h3>
+      <p id="redeemFeedbackBody">Potongan harga berhasil diterapkan.</p>
+      <div class="meta" id="redeemFeedbackMeta" style="display:none"></div>
+      <div class="redeem-modal-actions">
+        <button class="btn-bill primary" id="redeemFeedbackClose" type="button">Tutup</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Status Order REST API</title>
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    .topnav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;background:var(--bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .topnav .brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-size:16px;font-weight:800}
+    .topnav .menu{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .topnav .menu-item{background:transparent;border:1px solid transparent;padding:10px 14px;border-radius:12px;color:var(--text);text-decoration:none}
+    .topnav .menu-item.active{background:rgba(165,200,158,.12);border-color:var(--border2)}
+    .order-shell{max-width:1040px;margin:48px auto 70px;padding:0 18px}
+    .order-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    .order-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+    .order-title{font-size:30px;font-weight:900;margin:0 0 10px;color:var(--text)}
+    .order-sub{color:var(--text2);margin:0 0 18px}
+    .order-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-weight:800;font-size:13px;background:rgba(165,200,158,.12);border:1px solid var(--border2);color:var(--text)}
+    .kv{display:grid;grid-template-columns:160px 1fr;gap:10px 14px}
+    .kv div:nth-child(odd){color:var(--text2)}
+    .status-panel{margin-top:16px;padding:16px;border-radius:16px;border:1px solid var(--border2);background:rgba(165,200,158,.08);color:var(--text)}
+    .order-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .btn-order{border:none;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer}
+    .btn-order.primary{background:linear-gradient(135deg,#a5c89e,#6f9474);color:#0b0f0c}
+    .btn-order.ghost{background:transparent;border:1px solid var(--border2);color:var(--text)}
+    .qris-box{display:grid;place-items:center;margin-top:16px;padding:16px;border-radius:16px;border:1px dashed var(--border2);min-height:280px;background:var(--card2)}
+    .muted{color:var(--text2);font-size:13px;line-height:1.6}
+    .done-box{padding:14px 16px;border-radius:14px;background:rgba(34,197,94,.09);border:1px solid rgba(34,197,94,.26);color:var(--text)}
+    .countdown-box{margin-top:16px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,193,7,.26);background:rgba(255,193,7,.08);color:var(--text)}
+    .theme-btn{width:40px;height:40px}
+    .overlay{position:fixed;inset:0;background:rgba(5,8,6,.62);display:none;align-items:center;justify-content:center;padding:20px;z-index:90}
+    .overlay.show{display:flex}
+    .modal{max-width:520px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+    .modal h3{margin:0 0 10px;color:var(--text);font-size:26px}
+    .modal p{margin:0;color:var(--text2);line-height:1.7}
+    .modal .kv{margin-top:18px}
+    .modal .actions{display:flex;justify-content:flex-end;margin-top:20px}
+    @media (max-width:860px){.topnav{align-items:flex-start;flex-direction:column}.topnav .menu{width:100%}.topnav .menu-item{flex:1 1 100%}.order-grid{grid-template-columns:1fr}.order-shell{margin-top:28px}.kv{grid-template-columns:1fr}}
+  </style>
+  <script src="/config.js"></script>
+  <script src="/common.js"></script>
+  <script src="/order.js" defer></script>
+</head>
+<body>
+  <header class="topnav glass">
+    <a href="/home" class="brand"><i class="fa fa-code"></i><span>Jagoan Project</span></a>
+    <nav class="menu">
+      <a class="menu-item" href="/home"><i class="fa fa-house"></i><span> Home</span></a>
+      <a class="menu-item active" href="/pricelist"><i class="fa fa-tags"></i><span> Price List</span></a>
+      <a class="menu-item" href="/docs"><i class="fa fa-book"></i><span> Docs</span></a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle theme"><i id="themeIcon" class="fa fa-moon"></i></button>
+    </nav>
+  </header>
+
+  <main class="order-shell">
+    <div class="order-grid">
+      <section class="order-card">
+        <p class="order-chip"><i class="fa fa-receipt"></i> Status order</p>
+        <h1 class="order-title">Pantau pembayaran & aktivasi plan</h1>
+        <p class="order-sub">Halaman ini akan menyesuaikan dengan mode yang Anda pilih: manual atau auto.</p>
+        <div id="orderDetail">Memuat order...</div>
+        <div class="order-actions">
+          <button class="btn-order primary" id="refreshBtn">Refresh</button>
+          <button class="btn-order ghost" id="checkBtn">Cek pembayaran</button>
+          <button class="btn-order ghost" id="cancelBtn">Batalkan order</button>
+        </div>
+      </section>
+      <aside class="order-card">
+        <p class="order-chip"><i class="fa fa-wallet"></i> Detail pembayaran</p>
+        <div id="paymentArea">Memuat payment detail...</div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="overlay" id="successOverlay" aria-hidden="true">
+    <div class="modal">
+      <h3>Terimakasih telah melakukan pembayaran</h3>
+      <p>Pembayaran Anda sudah sukses. Plan akan langsung aktif di akun Anda.</p>
+      <div class="kv" id="successDetail"></div>
+      <div class="countdown-box" id="redirectInfo">Anda akan diarahkan ke halaman profile dalam 10 detik.</div>
+      <div class="actions">
+        <button class="btn-order primary" id="successOkBtn" type="button">Oke</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

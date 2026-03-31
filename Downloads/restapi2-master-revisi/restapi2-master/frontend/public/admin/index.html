@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <script src="/config.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jagoan Project - Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin-body">
+  <main class="admin-shell">
+    <div class="admin-layout" id="adminLayout">
+      <aside class="admin-sidebar-panel" id="adminSidebar" aria-label="Sidebar admin">
+        <div class="admin-sidebar-inner">
+          <div class="admin-brand">
+            <img class="admin-brand-logo" src="/jagoanproject.jpg" alt="logo">
+            <div class="admin-brand-copy">
+              <div class="admin-brand-title">Jagoan Project</div>
+              <div class="admin-brand-sub">Admin Dashboard</div>
+            </div>
+          </div>
+
+          <div class="admin-side-head compact">
+            <div class="admin-side-kicker"><i class="fa fa-shield-halved"></i><span>Admin Console</span></div>
+            <h2 class="admin-side-title">Menu</h2>
+          </div>
+
+          <nav class="admin-side-nav" aria-label="Navigasi admin">
+            <button class="admin-nav-btn active" type="button" data-page="dashboard">
+              <div class="admin-nav-main">
+                <span class="admin-nav-icon"><i class="fa fa-chart-pie"></i></span>
+                <span class="admin-nav-label"><b>Dashboard</b></span>
+              </div>
+              <i class="fa fa-chevron-right"></i>
+            </button>
+
+            <button class="admin-nav-btn" type="button" data-page="access">
+              <div class="admin-nav-main">
+                <span class="admin-nav-icon"><i class="fa fa-key"></i></span>
+                <span class="admin-nav-label"><b>Access Key</b></span>
+              </div>
+              <i class="fa fa-chevron-right"></i>
+            </button>
+
+            <button class="admin-nav-btn" type="button" data-page="features">
+              <div class="admin-nav-main">
+                <span class="admin-nav-icon"><i class="fa fa-toggle-on"></i></span>
+                <span class="admin-nav-label"><b>Fitur</b></span>
+              </div>
+              <i class="fa fa-chevron-right"></i>
+            </button>
+
+            <button class="admin-nav-btn" type="button" data-page="guide">
+              <div class="admin-nav-main">
+                <span class="admin-nav-icon"><i class="fa fa-circle-info"></i></span>
+                <span class="admin-nav-label"><b>Panduan</b></span>
+              </div>
+              <i class="fa fa-chevron-right"></i>
+            </button>
+
+            <button class="admin-nav-btn" type="button" data-page="changelog">
+              <div class="admin-nav-main">
+                <span class="admin-nav-icon"><i class="fa fa-clock-rotate-left"></i></span>
+                <span class="admin-nav-label"><b>Changelog</b></span>
+              </div>
+              <i class="fa fa-chevron-right"></i>
+            </button>
+
+            <button class="admin-nav-btn" type="button" data-page="settings">
+              <div class="admin-nav-main">
+                <span class="admin-nav-icon"><i class="fa fa-gear"></i></span>
+                <span class="admin-nav-label"><b>Setting</b></span>
+              </div>
+              <i class="fa fa-chevron-right"></i>
+            </button>
+          </nav>
+
+          <div class="sidebar-footer">
+            <button class="btn2" id="sidebarLogoutBtn" type="button"><i class="fa fa-right-from-bracket"></i><span class="btn-label">Logout</span></button>
+            <button class="btn2" id="sidebarToggleBtn" type="button" title="Toggle sidebar" aria-label="Toggle sidebar" aria-expanded="true">
+              <i class="fa-solid fa-chevron-left" id="sidebarToggleIcon"></i>
+              <span class="btn-label">Hide Sidebar</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <button class="mobile-side-backdrop" id="mobileSideBackdrop" aria-label="Close menu"></button>
+
+      <div class="admin-content-stack">
+        <div class="admin-topbar">
+          <div class="admin-topbar-main">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+            <div class="admin-breadcrumb">
+              <small>Workspace Admin</small>
+              <b id="adminBreadLabel">Admin Dashboard</b>
+            </div>
+          </div>
+          <div class="admin-top-actions">
+            <button class="btn2" id="btnRefreshTop"><i class="fa fa-rotate-right"></i><span>Refresh Data</span></button>
+            <button class="theme-btn" id="themeBtn" title="Toggle Theme"><i class="fa fa-moon" id="themeIcon"></i></button>
+            <a class="theme-btn" href="/docs#profile" title="Profil"><i class="fa-regular fa-user"></i></a>
+          </div>
+        </div>
+
+        <section class="admin-page active" id="page-dashboard">
+          <div class="panel">
+            <section class="hero">
+              <div class="hero-left">
+                <div class="eyebrow"><i class="fa fa-shield-halved"></i><span>Admin Area</span></div>
+                <h1 class="page-title">API Keys Dashboard</h1>
+                <p class="page-subtitle">Kelola API key dan pantau statistik utama.</p>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Create API Key</h2>
+                  <p class="card-subtitle">Buat API key baru.</p>
+                </div>
+              </div>
+
+              <div class="create-grid">
+                <div class="field">
+                  <label for="inName">Nama / Label</label>
+                  <input id="inName" placeholder="Contoh: Free User / Client A" />
+                </div>
+
+                <div class="field">
+                  <label for="inQuota">Limit total</label>
+                  <input id="inQuota" type="number" placeholder="Contoh: 1000" />
+                </div>
+
+                <div class="field">
+                  <label for="inDays">Jumlah hari aktif</label>
+                  <input id="inDays" type="number" placeholder="Contoh: 30" />
+                </div>
+
+                <div class="field">
+                  <label for="inMinute">Limit / menit</label>
+                  <input id="inMinute" type="number" placeholder="Opsional" />
+                </div>
+
+                <div class="field">
+                  <label for="inCustom">Custom API key</label>
+                  <input id="inCustom" placeholder="Opsional, mis. jagoanproject_xxx" />
+                </div>
+
+                <div class="create-submit">
+                  <label style="visibility:hidden">Create</label>
+                  <button class="btn2 primary" id="btnCreate" style="width:100%"><i class="fa fa-plus"></i><span>Create Key</span></button>
+                </div>
+              </div>
+
+              <div class="field-help">Jika custom API key dikosongkan, sistem akan membuat otomatis dengan format seperti <code>jagoanproject_xxx</code>.</div>
+            </section>
+
+            <div class="stats-row">
+              <div class="stat-box">
+                <div class="stat-label">Total loaded</div>
+                <div class="stat-value" id="statTotal">0</div>
+                <div class="stat-sub">Jumlah API key yang berhasil dimuat</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Status aktif</div>
+                <div class="stat-value" id="statEnabled">0</div>
+                <div class="stat-sub">API key dengan status enabled</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Status nonaktif</div>
+                <div class="stat-value" id="statDisabled">0</div>
+                <div class="stat-sub">API key dengan status disabled</div>
+              </div>
+            </div>
+
+            <div id="msg" class="msg"></div>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Pencarian & Aksi Cepat</h2>
+                  <p class="card-subtitle">Cari data atau export CSV.</p>
+                </div>
+              </div>
+              <div class="toolbar">
+                <div class="search-wrap">
+                  <i class="fa fa-search"></i>
+                  <input id="searchInput" placeholder="Cari nama, email, atau API key..." />
+                </div>
+                <button class="btn2" id="btnExportCsv"><i class="fa fa-file-csv"></i><span>Export CSV</span></button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="table-head">
+                <div>
+                  <div class="table-title">
+                    <span>Daftar API Keys</span>
+                    <span class="table-title-badge" id="loadedBadge">0</span>
+                    <button class="btn2 sm" id="btnRefresh"><i class="fa fa-rotate-right"></i><span>Refresh</span></button>
+                  </div>
+                  <div class="table-note">Pada mobile, tabel otomatis berubah menjadi kartu agar tidak bertumpuk dan lebih mudah dibaca.</div>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nama</th>
+                      <th>API Key</th>
+                      <th>Status</th>
+                      <th>Used / Limit</th>
+                      <th>Expired</th>
+                      <th>Last used</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody">
+                    <tr>
+                      <td colspan="7" class="empty-state">Belum ada data ditampilkan.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="admin-page" id="page-access">
+          <div class="dashboard-stack access-page-shell">
+            <section class="hero">
+              <div class="hero-left">
+                <div class="eyebrow"><i class="fa fa-key"></i><span>Access Key</span></div>
+                <h1 class="page-title">Access Key Settings</h1>
+                <p class="page-subtitle">Kelola harga, pembayaran manual, dan order access key.</p>
+              </div>
+            </section>
+
+            <div class="access-summary-row">
+              <div class="stat-box access-stat-box">
+                <div class="stat-label">Harga / akses</div>
+                <div class="stat-value" id="accessStatPrice">Rp 0</div>
+                <div class="stat-sub">Harga default untuk 1 access key.</div>
+              </div>
+              <div class="stat-box access-stat-box">
+                <div class="stat-label">Manual payment</div>
+                <div class="stat-value" id="accessStatManual">Nonaktif</div>
+                <div class="stat-sub">Status pembayaran manual yang aktif di checkout.</div>
+              </div>
+              <div class="stat-box access-stat-box">
+                <div class="stat-label">Order aktif</div>
+                <div class="stat-value" id="accessStatPending">0</div>
+                <div class="stat-sub">Hanya order pending yang tetap ditampilkan di list.</div>
+              </div>
+            </div>
+
+            <div id="accessMsg" class="msg"></div>
+
+            <section class="card access-settings-card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Access Key Settings</h2>
+                  <p class="card-subtitle">Atur harga dan pembayaran manual.</p>
+                </div>
+              </div>
+              <div class="create-grid access-settings-grid">
+                <div class="field"><label for="akUnitPrice">Harga / 1 akses</label><input id="akUnitPrice" type="number" placeholder="40" /></div>
+                <div class="field"><label>Nama key otomatis</label><div class="field-static-value">Diambil otomatis dari email user sebelum @. Contoh: ragunan@gmail.com menjadi <b>ragunan</b>.</div></div>
+                <div class="field"><label for="akManualWa">WhatsApp manual</label><input id="akManualWa" placeholder="6282252509320" /></div>
+                <div class="field"><label for="akManualEnabled">Manual payment</label><select id="akManualEnabled"><option value="true">Aktif</option><option value="false">Nonaktif</option></select></div>
+                <div class="field" style="grid-column:1/-1"><label for="akDescription">Keterangan</label><textarea id="akDescription" rows="4" placeholder="Access key dipakai untuk fitur tertentu seperti react channel. Saldo access key bersifat lifetime dan akan berkurang sesuai pemakaian."></textarea></div>
+                <div class="create-submit"><label style="visibility:hidden">Save</label><button class="btn2 primary" id="btnSaveAccessSettings" style="width:100%"><i class="fa fa-floppy-disk"></i><span>Simpan Setting</span></button></div>
+              </div>
+              <div class="setting-note">
+                <i class="fa fa-circle-info"></i>
+                <span>Access key dipakai untuk fitur tertentu seperti react channel. Saldo access key bersifat lifetime dan akan berkurang sesuai pemakaian.</span>
+              </div>
+            </section>
+
+            <section class="card access-orders-card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Access Key Orders</h2>
+                  <p class="card-subtitle">Daftar order access key.</p>
+                </div>
+              </div>
+
+              <div class="toolbar access-toolbar">
+                <div class="search-wrap">
+                  <i class="fa fa-search"></i>
+                  <input id="accessOrderSearch" placeholder="Cari order, email, nama key, atau access key..." />
+                </div>
+              </div>
+
+              <div class="table-wrap access-order-table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>User</th>
+                      <th>Qty</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="accessOrderTbody">
+                    <tr><td colspan="6" class="empty-state">Belum ada order access key.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="admin-page" id="page-features">
+          <div class="dashboard-stack">
+            <section class="hero">
+              <div class="hero-left">
+                <div class="eyebrow"><i class="fa fa-toggle-on"></i><span>Feature Control</span></div>
+                <h1 class="page-title">Kelola Status Fitur</h1>
+                <p class="page-subtitle">Kelola status fitur dan maintenance.</p>
+              </div>
+            </section>
+
+            <div class="feature-summary">
+              <div class="stat-box">
+                <div class="stat-label">Total fitur</div>
+                <div class="stat-value" id="featTotal">0</div>
+                <div class="stat-sub">Endpoint yang bisa diatur</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Aktif</div>
+                <div class="stat-value" id="featActive">0</div>
+                <div class="stat-sub">Tetap tampil normal di docs</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Disable</div>
+                <div class="stat-value" id="featDisabled">0</div>
+                <div class="stat-sub">Akan tampil maintenance</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Eksklusif</div>
+                <div class="stat-value" id="featExclusive">0</div>
+                <div class="stat-sub">Wajib access key</div>
+              </div>
+            </div>
+
+            <div id="featureMsg" class="msg"></div>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Pencarian Fitur</h2>
+                  <p class="card-subtitle">Cari fitur atau endpoint.</p>
+                </div>
+              </div>
+              <div class="feature-search-grid">
+                <div class="search-wrap">
+                  <i class="fa fa-search"></i>
+                  <input id="featureSearch" placeholder="Cari contoh: tebakgambar / game / downloader" />
+                </div>
+                <button class="btn2" id="btnRefreshFeatures"><i class="fa fa-rotate-right"></i><span>Refresh Fitur</span></button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="table-head">
+                <div>
+                  <div class="table-title">
+                    <span>Daftar Fitur</span>
+                    <span class="table-title-badge" id="featureLoadedBadge">0</span>
+                  </div>
+                  <div class="table-note">Status akan otomatis dibaca oleh docs page dan backend.</div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Fitur</th>
+                      <th>Endpoint</th>
+                      <th>Status</th>
+                      <th>Akses</th>
+                      <th>Updated</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="featureTbody">
+                    <tr>
+                      <td colspan="6" class="empty-state">Belum ada data fitur.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="admin-page" id="page-guide">
+          <div class="dashboard-stack">
+            <section class="hero">
+              <div class="hero-left">
+                <div class="eyebrow"><i class="fa fa-circle-info"></i><span>Panduan</span></div>
+                <h1 class="page-title">Cara Kerja Status Fitur</h1>
+                <p class="page-subtitle">Panduan singkat untuk tim admin.</p>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Alur aktif sekarang</h2>
+                  <p class="card-subtitle">Catatan alur kerja maintenance.</p>
+                </div>
+              </div>
+              <div class="feature-note-box">
+                1. Semua fitur default <b>aktif</b>.<br>
+                2. Saat fitur diubah ke <b>disable</b>, endpoint backend akan otomatis mengembalikan status maintenance.<br>
+                3. Di halaman docs, badge status ikut tampil di samping fitur.<br>
+                4. Saat user membuka fitur yang disable, form docs tidak muncul; yang tampil hanya pesan <b>fitur sedang dimatikan, kemungkinan sedang maintenance</b>.
+              </div>
+            </section>
+          </div>
+        </section>
+
+                <section class="admin-page" id="page-changelog">
+          <div class="dashboard-stack">
+            <section class="hero">
+              <div class="hero-left">
+                <div class="eyebrow"><i class="fa fa-clock-rotate-left"></i><span>Changelog</span></div>
+                <h1 class="page-title">Changelog untuk User</h1>
+                <p class="page-subtitle">Kelola changelog untuk user.</p>
+              </div>
+            </section>
+
+            <div id="changelogMsg" class="msg"></div>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Buat Changelog</h2>
+                  <p class="card-subtitle">Tambah changelog baru.</p>
+                </div>
+              </div>
+              <div class="create-grid notice-form-grid">
+                <div class="field">
+                  <label for="changelogLabel">Label</label>
+                  <select id="changelogLabel">
+                    <option value="Maintenance">Maintenance</option>
+                    <option value="Update">Update</option>
+                    <option value="New Endpoint">New Endpoint</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="changelogTitle">Judul (opsional)</label>
+                  <input id="changelogTitle" placeholder="Contoh: Penambahan endpoint baru" />
+                </div>
+                <div class="field" style="grid-column:1 / -1">
+                  <label for="changelogContent">Isi changelog</label>
+                  <textarea id="changelogContent" rows="6" placeholder="Tulis detail perubahan, maintenance, atau endpoint baru..."></textarea>
+                </div>
+                <div class="create-submit"><label style="visibility:hidden">Create</label><button class="btn2 primary" id="btnCreateChangelog" style="width:100%"><i class="fa fa-plus"></i><span>Tambah Changelog</span></button></div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Daftar Changelog 30 Hari Terakhir</h2>
+                  <p class="card-subtitle">Riwayat 30 hari terakhir.</p>
+                </div>
+              </div>
+              <div class="notice-admin-list" id="changelogAdminList">
+                <div class="settings-empty">Belum ada changelog.</div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+<section class="admin-page" id="page-settings">
+          <div class="dashboard-stack">
+            <section class="hero">
+              <div class="hero-left">
+                <div class="eyebrow"><i class="fa fa-hard-drive"></i><span>Setting</span></div>
+                <h1 class="page-title">Disk Cleanup</h1>
+                <p class="page-subtitle">Kelola popup dan cleanup aplikasi.</p>
+              </div>
+            </section>
+
+            <div class="stats-row settings-stats-row">
+              <div class="stat-box settings-stat-box">
+                <div class="stat-label">Disk /tmp</div>
+                <div class="stat-value" id="settingsDiskValue">-</div>
+                <div class="stat-sub" id="settingsDiskPercent">Memuat penggunaan disk...</div>
+              </div>
+              <div class="stat-box settings-stat-box">
+                <div class="stat-label">Bisa dibersihkan</div>
+                <div class="stat-value" id="settingsCleanupValue">-</div>
+                <div class="stat-sub" id="settingsCleanupMeta">Menghitung cache dan temp aplikasi...</div>
+              </div>
+              <div class="stat-box settings-stat-box">
+                <div class="stat-label">Target cleanup</div>
+                <div class="stat-value" id="settingsTargetCount">0</div>
+                <div class="stat-sub">Folder/file temp aplikasi yang ditemukan</div>
+              </div>
+            </div>
+
+            <div id="settingsMsg" class="msg"></div>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Popup Pengumuman Saat Login</h2>
+                  <p class="card-subtitle">Atur popup pengumuman.</p>
+                </div>
+              </div>
+              <div class="create-grid access-settings-grid notice-settings-grid">
+                <div class="field">
+                  <label for="noticePopupEnabled">Status popup</label>
+                  <select id="noticePopupEnabled">
+                    <option value="true">Aktif</option>
+                    <option value="false">Nonaktif</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="noticePopupMax">Jumlah yang ditampilkan</label>
+                  <input id="noticePopupMax" type="number" min="1" max="10" placeholder="Maksimal 10" />
+                </div>
+                <div class="field" style="grid-column:span 2">
+                  <label for="noticePopupLabels">Label/tag popup</label>
+                  <input id="noticePopupLabels" placeholder="Pengumuman, Update, Maintenance, Disable" />
+                </div>
+                <div class="create-submit"><label style="visibility:hidden">Save</label><button class="btn2 primary" id="btnSaveNoticeSettings" style="width:100%"><i class="fa fa-floppy-disk"></i><span>Simpan Setting Popup</span></button></div>
+              </div>
+              <div class="field-help">Pisahkan label dengan koma. Jumlah popup yang tampil dibatasi maksimal 10 item terakhir.</div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Buat Pengumuman Baru</h2>
+                  <p class="card-subtitle">Tambah pengumuman baru.</p>
+                </div>
+              </div>
+              <div class="create-grid notice-form-grid">
+                <div class="field">
+                  <label for="noticeLabel">Label</label>
+                  <input id="noticeLabel" list="noticeLabelList" placeholder="Contoh: Maintenance" />
+                  <datalist id="noticeLabelList"></datalist>
+                </div>
+                <div class="field">
+                  <label for="noticeTitle">Judul</label>
+                  <input id="noticeTitle" placeholder="Contoh: Maintenance tengah malam" />
+                </div>
+                <div class="field" style="grid-column:1 / -1">
+                  <label for="noticeContent">Isi pengumuman</label>
+                  <textarea id="noticeContent" rows="5" placeholder="Tulis isi pengumuman di sini..."></textarea>
+                </div>
+                <div class="create-submit"><label style="visibility:hidden">Create</label><button class="btn2 primary" id="btnCreateNotice" style="width:100%"><i class="fa fa-plus"></i><span>Tambah Pengumuman</span></button></div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Daftar Pengumuman</h2>
+                  <p class="card-subtitle">Daftar pengumuman terbaru.</p>
+                </div>
+              </div>
+              <div class="notice-admin-list" id="noticeAdminList">
+                <div class="settings-empty">Belum ada pengumuman yang dibuat.</div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Kode Redeem Promo</h2>
+                  <p class="card-subtitle">Buat promo persen untuk limit / plan, access key, atau semua pembelian.</p>
+                </div>
+              </div>
+              <div class="create-grid redeem-form-grid">
+                <div class="field">
+                  <label for="redeemCodeInput">Kode redeem</label>
+                  <input id="redeemCodeInput" placeholder="Contoh: HEMAT25" />
+                </div>
+                <div class="field">
+                  <label for="redeemTargetInput">Berlaku untuk</label>
+                  <select id="redeemTargetInput">
+                    <option value="plan">Limit / Plan</option>
+                    <option value="access_key">Access Key</option>
+                    <option value="all">Semua pembelian</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="redeemPercentInput">Potongan (%)</label>
+                  <input id="redeemPercentInput" type="number" min="1" max="100" placeholder="Contoh: 15" />
+                </div>
+                <div class="field">
+                  <label for="redeemExpiresInput">Expired</label>
+                  <input id="redeemExpiresInput" type="datetime-local" />
+                </div>
+                <div class="field">
+                  <label for="redeemStatusInput">Status</label>
+                  <select id="redeemStatusInput">
+                    <option value="true">Aktif</option>
+                    <option value="false">Nonaktif</option>
+                  </select>
+                </div>
+                <div class="field" style="grid-column:span 2">
+                  <label for="redeemNoteInput">Catatan</label>
+                  <input id="redeemNoteInput" placeholder="Contoh: Promo weekend atau launch fitur baru" />
+                </div>
+                <div class="create-submit"><label style="visibility:hidden">Create</label><button class="btn2 primary" id="btnCreateRedeemCode" style="width:100%"><i class="fa fa-ticket-percent"></i><span>Buat Kode Redeem</span></button></div>
+              </div>
+              <div class="field-help">Potongan harga menggunakan persentase. User akan melihat status sukses / gagal dan tanggal expired saat mencoba redeem.</div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Daftar Kode Redeem</h2>
+                  <p class="card-subtitle">Promo aktif maupun nonaktif yang sudah dibuat.</p>
+                </div>
+              </div>
+              <div class="notice-admin-list redeem-code-list" id="redeemCodeList">
+                <div class="settings-empty">Belum ada kode redeem.</div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Bersihkan Disk</h2>
+                  <p class="card-subtitle">Bersihkan cache dan file sementara.</p>
+                </div>
+              </div>
+              <div class="setting-note settings-warning-note">
+                <i class="fa fa-triangle-exclamation"></i>
+                <span>Cleanup difokuskan ke sampah aplikasi seperti cache emoji, folder <code>tmp</code>, <code>temp</code>, <code>cache</code>, dan <code>logs</code> milik project. Isi sistem di luar area aplikasi tidak disentuh supaya server tetap aman.</span>
+              </div>
+              <div class="settings-action-row">
+                <button class="btn2" id="btnRefreshDiskCleanup"><i class="fa fa-rotate-right"></i><span>Refresh Info</span></button>
+                <button class="btn2 danger" id="btnCleanupDisk"><i class="fa fa-broom"></i><span>Bersihkan Disk</span></button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Target Yang Akan Dibersihkan</h2>
+                  <p class="card-subtitle">Target cleanup saat ini.</p>
+                </div>
+              </div>
+              <div class="settings-target-list" id="settingsTargetList">
+                <div class="settings-empty">Belum ada target cleanup yang terdeteksi.</div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h2 class="card-title">Hasil Cleanup Terakhir</h2>
+                  <p class="card-subtitle">Hasil cleanup terakhir.</p>
+                </div>
+              </div>
+              <div class="feature-note-box" id="settingsCleanupReport">Belum ada cleanup yang dijalankan.</div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/admin/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <script src="/config.js"></script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jagoan Project - Rest Api</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/style.css">
+
+  <style>
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px 84px; }
+    .top { padding: 36px 0 14px; }
+    .title { font-size: clamp(28px, 3.2vw, 44px); margin: 0 0 10px; letter-spacing: -0.02em; }
+    .sub { color: var(--text2); max-width: 70ch; margin: 0; }
+
+    .pricing { margin-top: 22px; display: grid; gap: 14px; }
+    @media (min-width: 920px){ .pricing{ grid-template-columns: repeat(3, 1fr); } }
+
+    .plan {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      display:flex;
+      flex-direction: column;
+      min-height: 340px;
+      box-shadow: var(--shadow);
+    }
+    .plan.popular{ border-color: var(--accent2); }
+    .plan.is-free{ background: linear-gradient(180deg, rgba(165,200,158,.12), var(--card)); }
+    .plan .badge {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size: 12px;
+      color: var(--text2);
+      font-weight: 700;
+    }
+    .plan .name { font-size: 18px; font-weight: 900; margin: 10px 0 6px; }
+    .plan .price { font-size: 28px; font-weight: 900; margin: 0; }
+    .plan .per { font-size: 12px; color: var(--text2); margin-left: 6px; font-weight: 700; }
+    .plan ul { margin: 12px 0 0; padding: 0 0 0 18px; color: var(--text2); font-size: 13px; line-height: 1.55; }
+    .plan li { margin: 6px 0; }
+    .plan .keyline { margin-top: 10px; font-size: 12px; color: var(--text2); }
+    .plan .cta { margin-top: auto; padding-top: 14px; display:flex; gap: 10px; align-items:center; }
+    .plan .cta a { text-decoration: none; }
+    .tag {
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border2);
+      color: var(--text2);
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .notice {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border2);
+      background: rgba(255,255,255,.04);
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .notice code { font-family: 'Fira Code', monospace; font-size: 12px; }
+  </style>
+</head>
+
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <img class="pp" id="pp" src="/jagoanproject.jpg" alt="pp" fetchpriority="high">
+      <span class="brand" id="api-name">Jagoan Project</span>
+    </div>
+    <div class="header-right">
+      <button class="theme-btn" id="themeBtn" title="Toggle Theme">
+        <i class="fa fa-sun" id="themeIcon"></i>
+      </button>
+      <button class="hamburger" id="hamburgerBtn" title="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Center modal menu -->
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <div class="menu-modal" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="menu-head">
+      <div class="menu-title">Menu</div>
+      <button class="btn icon" id="menuCloseBtn" title="Close"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="menu-body">
+      <a class="menu-item" href="/"><i class="fa fa-house"></i><span>Home</span></a>
+      <a class="menu-item" href="/docs"><i class="fa fa-book"></i><span>Docs</span></a>
+      <a class="menu-item" href="/pricelist"><i class="fa fa-tags"></i><span>Price List</span></a>
+      <a class="menu-item" href="/owner"><i class="fa fa-user"></i><span>Owner</span></a>
+    
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="top">
+    <div class="tag"><i class="fa fa-key"></i> API Key & Limit</div>
+    <h1 class="title">Price List</h1>
+    <p class="sub">Pilih paket sesuai kebutuhan. Jika API Key kamu <b>invalid</b>, sistem akan mengarahkan kamu ke halaman ini untuk membeli / upgrade.</p>
+
+    <div class="notice">
+      <b>Free plan:</b> login lewat <a href="/docs" style="color:inherit;font-weight:700">halaman Docs</a> untuk langsung mendapatkan paket gratis.
+      Semua paket berbayar di bawah sekarang masuk ke halaman checkout agar user bisa memilih <b>manual chat owner</b> atau <b>auto order Pakasir</b>.
+    </div>
+  </section>
+
+  <section class="pricing">
+    <div id="pricingPlanList" style="display: contents;"></div>
+  </section>
+
+  <section class="notice">
+    <b>Catatan:</b> Untuk endpoint API, kalau <code>apikey</code> invalid, response JSON akan mengembalikan <code>redirectUrl: "/pricelist"</code>.
+    Jika akses dari browser (HTML), akan otomatis <i>redirect</i> ke halaman ini.
+  </section>
+</main>
+
+<script src="/common.js"></script>
+<script src="/pricing-config.js"></script>
+<script src="/pricing-render.js"></script>
+</body>
+</html>
